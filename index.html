@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday Ruba 🌹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --midnight-1:#2b1730;
+    --midnight-2:#4a2140;
+    --midnight-3:#6b2f52;
+    --gold:#e8c874;
+    --gold-bright:#ffe9a8;
+    --rose:#ff9dc0;
+    --rose-deep:#e0578f;
+    --cream:#fff6e9;
+    --blush:#ffd9e6;
+    --lavender:#d9b8e8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    width:100%; height:100%;
+    overflow:hidden;
+    background:var(--midnight-1);
+    font-family:'Georgia', 'Times New Roman', serif;
+    -webkit-user-select:none;
+    user-select:none;
+    touch-action:none;
+  }
+
+  @font-face{
+    font-family:'ScriptFont';
+    src:local('Brush Script MT');
+  }
+
+  /* ---------- Animated luxury background ---------- */
+  #bg{
+    position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse at 18% 18%, rgba(255,157,192,0.30), transparent 55%),
+      radial-gradient(ellipse at 82% 26%, rgba(232,200,116,0.20), transparent 50%),
+      radial-gradient(ellipse at 50% 95%, rgba(217,184,232,0.30), transparent 60%),
+      linear-gradient(135deg, var(--midnight-1), var(--midnight-3) 45%, var(--midnight-2) 100%);
+    background-size:200% 200%, 200% 200%, 200% 200%, 300% 300%;
+    animation: bgFlow 22s ease-in-out infinite;
+    z-index:0;
+  }
+  @keyframes bgFlow{
+    0%{background-position:0% 0%, 100% 0%, 50% 100%, 0% 0%;}
+    50%{background-position:100% 100%, 0% 100%, 50% 0%, 100% 100%;}
+    100%{background-position:0% 0%, 100% 0%, 50% 100%, 0% 0%;}
+  }
+
+  #stars{
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+  }
+  .star{
+    position:absolute;
+    width:2px; height:2px;
+    background:var(--gold-bright);
+    border-radius:50%;
+    opacity:.6;
+    animation: twinkle linear infinite;
+    box-shadow:0 0 4px 1px rgba(255,233,168,0.6);
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.6);}
+  }
+
+  #parallax-layer{
+    position:fixed; inset:-5%; z-index:1; pointer-events:none;
+    transition: transform .3s ease-out;
+  }
+
+  /* ---------- Scene container ---------- */
+  #scene{
+    position:relative; z-index:5;
+    width:100%; height:100%;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .hint{
+    position:absolute;
+    top:8%;
+    left:50%;
+    transform:translateX(-50%);
+    color:var(--cream);
+    font-size:15px;
+    letter-spacing:1px;
+    opacity:.75;
+    text-align:center;
+    font-family:'Georgia', serif;
+    animation: hintFade 3s ease-in-out infinite;
+    z-index:20;
+    text-shadow:0 0 10px rgba(232,200,116,0.4);
+    padding:0 20px;
+  }
+  @keyframes hintFade{
+    0%,100%{opacity:.45;}
+    50%{opacity:.95;}
+  }
+
+  /* ---------- Envelope ---------- */
+  #envelope-wrap{
+    position:relative;
+    width:340px;
+    height:230px;
+    perspective:1200px;
+    z-index:10;
+    filter: drop-shadow(0 0 40px rgba(232,200,116,0.35)) drop-shadow(0 25px 40px rgba(0,0,0,0.55));
+    animation: floatEnvelope 5s ease-in-out infinite;
+  }
+  #envelope-wrap.opened{ animation:none; }
+  @keyframes floatEnvelope{
+    0%,100%{ transform:translateY(0px); }
+    50%{ transform:translateY(-12px); }
+  }
+
+  .envelope-glow{
+    position:absolute;
+    inset:-40px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,233,168,0.35), rgba(224,90,134,0.12) 45%, transparent 70%);
+    filter:blur(10px);
+    animation:pulseGlow 3.2s ease-in-out infinite;
+    z-index:-1;
+  }
+  @keyframes pulseGlow{
+    0%,100%{opacity:.55; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.08);}
+  }
+
+  .envelope-body{
+    position:absolute; inset:0;
+    background:linear-gradient(160deg, #fffaf3, #ffe9ee 55%, #ffd9e6);
+    border-radius:8px;
+    box-shadow:
+      inset 0 0 0 1px rgba(232,200,116,0.5),
+      0 10px 30px rgba(0,0,0,0.35);
+  }
+
+  /* pocket sides forming triangular envelope look */
+  .flap-left, .flap-right, .flap-bottom{
+    position:absolute;
+    width:0; height:0;
+    border-style:solid;
+  }
+  .flap-left{
+    top:0; left:0;
+    border-width:115px 0 115px 170px;
+    border-color:transparent transparent transparent rgba(255,255,255,0.35);
+  }
+  .flap-right{
+    top:0; right:0;
+    border-width:115px 170px 115px 0;
+    border-color:transparent rgba(255,255,255,0.35) transparent transparent;
+  }
+  .flap-bottom{
+    bottom:0; left:0;
+    border-width:0 170px 90px 170px;
+    border-color:transparent transparent rgba(224,87,143,0.08) transparent;
+  }
+
+  /* top flap - the part that opens */
+  .flap-top{
+    position:absolute;
+    top:0; left:0;
+    width:340px; height:0;
+    border-left:170px solid transparent;
+    border-right:170px solid transparent;
+    border-top:130px solid #fff3f6;
+    transform-origin:top center;
+    transform-style:preserve-3d;
+    transition:transform 1.1s cubic-bezier(.6,-0.2,.25,1.15);
+    z-index:6;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+  }
+  .flap-top::after{
+    content:'';
+    position:absolute;
+    top:0; left:-170px;
+    width:340px; height:130px;
+    background:linear-gradient(135deg, rgba(255,255,255,0.4), transparent 60%);
+  }
+  .flap-top::before{
+    content:'';
+    position:absolute;
+    top:118px; left:-1px;
+    width:2px; height:2px;
+    box-shadow:0 0 0 1px rgba(232,200,116,0.55);
+  }
+  #envelope-wrap.opened .flap-top{
+    transform:rotateX(178deg);
+    z-index:2;
+  }
+
+  /* card that slides out */
+  .card{
+    position:absolute;
+    left:50%;
+    bottom:14px;
+    transform:translate(-50%, 0) scale(.85);
+    width:310px;
+    min-height:190px;
+    background:linear-gradient(160deg, #fffaf0, #ffeaf1);
+    border-radius:14px;
+    box-shadow:0 15px 45px rgba(0,0,0,0.45), 0 0 0 1px rgba(232,200,116,0.65), 0 0 35px rgba(255,157,192,0.3);
+    display:flex; align-items:center; justify-content:center;
+    padding:28px 20px;
+    text-align:center;
+    opacity:0;
+    z-index:3;
+    transition: transform 1.3s cubic-bezier(.2,.8,.2,1.1) .35s, opacity .6s ease .35s;
+  }
+  #envelope-wrap.opened .card{
+    transform:translate(-50%, -230px) scale(1);
+    opacity:1;
+    z-index:8;
+  }
+  #envelope-wrap.card-out .card{
+    transform:translate(-50%, -270px) scale(1.06);
+  }
+
+  .card-text{
+    direction:ltr;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .card-text .ct-emoji{
+    font-size:22px;
+    filter:none;
+  }
+  .card-text .ct-line1{
+    font-family:'Playfair Display', Georgia, serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:20px;
+    letter-spacing:.5px;
+    color:#a8557a;
+    opacity:.9;
+  }
+  .card-text .ct-line2{
+    font-family:'Great Vibes', 'Brush Script MT', cursive;
+    font-size:44px;
+    line-height:1.15;
+    font-weight:400;
+    background:linear-gradient(90deg, var(--gold), var(--rose), var(--gold-bright), var(--rose-deep), var(--gold));
+    background-size:300% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation: shimmerText 4s linear infinite;
+    text-shadow:0 0 25px rgba(255,157,192,0.35);
+  }
+  @keyframes shimmerText{
+    0%{ background-position:0% center; }
+    100%{ background-position:300% center; }
+  }
+
+  /* Lock */
+  #lock-wrap{
+    position:absolute;
+    left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    width:64px; height:64px;
+    z-index:15;
+    cursor:pointer;
+  }
+  #lock-wrap.hidden{ display:none; }
+  .lock-glow{
+    position:absolute; inset:-18px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,233,168,0.65), transparent 70%);
+    animation:pulseGlow 2s ease-in-out infinite;
+  }
+  .lock-body{
+    position:relative;
+    width:64px; height:48px;
+    margin-top:16px;
+    background:linear-gradient(160deg, var(--gold-bright), var(--gold) 55%, #b9903a);
+    border-radius:10px;
+    box-shadow:0 6px 14px rgba(0,0,0,0.45), inset 0 1px 2px rgba(255,255,255,0.6);
+  }
+  .lock-body::after{
+    content:'';
+    position:absolute;
+    left:50%; top:16px;
+    transform:translateX(-50%);
+    width:10px; height:10px;
+    background:#7a5a1e;
+    border-radius:50%;
+    box-shadow:0 6px 3px -3px rgba(0,0,0,0.3);
+  }
+  .lock-shackle{
+    position:absolute;
+    top:-22px; left:50%;
+    transform:translateX(-50%);
+    width:34px; height:30px;
+    border:7px solid var(--gold-bright);
+    border-bottom:none;
+    border-radius:20px 20px 0 0;
+    box-shadow:0 2px 4px rgba(0,0,0,0.3);
+    transition: transform .6s cubic-bezier(.5,-0.4,.4,1.4), opacity .5s ease;
+    transform-origin:right bottom;
+  }
+  #lock-wrap.unlocking .lock-shackle{
+    transform:translateX(-50%) rotate(-45deg) translateY(-4px);
+  }
+  #lock-wrap.unlocked{
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.4);
+    transition:opacity .5s ease, transform .5s ease;
+    pointer-events:none;
+  }
+
+  /* Rose bouquet - draggable */
+  #bouquet{
+    position:fixed;
+    width:110px; height:110px;
+    left:50%; bottom:6%;
+    transform:translate(-50%,0);
+    z-index:30;
+    cursor:grab;
+    touch-action:none;
+    display:flex; align-items:center; justify-content:center;
+    filter:drop-shadow(0 12px 16px rgba(0,0,0,0.45)) drop-shadow(0 0 18px rgba(255,157,192,0.35));
+    transition: transform .25s ease, filter .25s ease;
+  }
+  #bouquet.dragging{
+    cursor:grabbing;
+    transition:none;
+    filter:drop-shadow(0 18px 25px rgba(0,0,0,0.55)) drop-shadow(0 0 30px rgba(255,157,192,0.7));
+  }
+  #bouquet.snapped{
+    transition: transform .45s cubic-bezier(.3,-0.3,.3,1.4), opacity .5s ease .3s;
+    opacity:0;
+  }
+  #bouquet .bloom{
+    font-size:76px;
+    line-height:1;
+    animation: bouquetBob 2.6s ease-in-out infinite;
+    -webkit-user-select:none; user-select:none;
+    text-shadow:0 6px 10px rgba(0,0,0,0.25);
+  }
+  @keyframes bouquetBob{
+    0%,100%{ transform:translateY(0) rotate(-3deg); }
+    50%{ transform:translateY(-6px) rotate(3deg); }
+  }
+  .bouquet-hint-ring{
+    position:fixed;
+    left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    width:90px; height:90px;
+    border-radius:50%;
+    border:2px dashed rgba(255,233,168,0.55);
+    z-index:14;
+    pointer-events:none;
+    animation:ringPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes ringPulse{
+    0%,100%{ transform:translate(-50%,-50%) scale(1); opacity:.5;}
+    50%{ transform:translate(-50%,-50%) scale(1.15); opacity:.9;}
+  }
+
+  /* Falling roses + confetti */
+  #fx-layer{
+    position:fixed; inset:0; z-index:25; pointer-events:none; overflow:hidden;
+  }
+  .fall-rose{
+    position:absolute;
+    top:-60px;
+    font-size:22px;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+    animation-name: fallDown;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+    will-change: transform;
+  }
+  @keyframes fallDown{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); }
+    100%{ transform: translateY(115vh) translateX(var(--drift)) rotate(var(--spin)); }
+  }
+  .confetti-piece{
+    position:absolute;
+    top:-30px;
+    width:9px; height:14px;
+    animation-name: confettiFall;
+    animation-timing-function: cubic-bezier(.4,.1,.6,1);
+    animation-fill-mode: forwards;
+    will-change: transform;
+    border-radius:2px;
+  }
+  @keyframes confettiFall{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:1;}
+    100%{ transform: translateY(110vh) translateX(var(--drift)) rotate(var(--spin)); opacity:.9;}
+  }
+
+  footer-note{ display:none; }
+
+  #replay{
+    position:fixed;
+    bottom:22px; left:50%;
+    transform:translateX(-50%);
+    z-index:60;
+    background:rgba(255,246,233,0.12);
+    border:1px solid rgba(232,200,116,0.55);
+    color:var(--gold-bright);
+    padding:9px 22px;
+    border-radius:30px;
+    font-family:Georgia, serif;
+    font-size:13px;
+    letter-spacing:.5px;
+    backdrop-filter:blur(6px);
+    cursor:pointer;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .6s ease 1.6s;
+  }
+  #replay.show{ opacity:1; pointer-events:auto; }
+  #replay:hover{ background:rgba(255,246,233,0.22); }
+
+  @media (max-width:480px){
+    #envelope-wrap{ width:280px; height:190px; transform:scale(.92);}
+    .flap-top{ width:280px; border-left-width:140px; border-right-width:140px; border-top-width:107px; }
+    .flap-left{ border-width:95px 0 95px 140px; }
+    .flap-right{ border-width:95px 140px 95px 0; }
+    .flap-bottom{ border-width:0 140px 74px 140px; }
+    .card{ width:255px; min-height:170px; }
+    .card-text .ct-line1{ font-size:16px; }
+    .card-text .ct-line2{ font-size:34px; }
+    .hint{ font-size:13px; top:6%;}
+    #bouquet{ width:90px; height:90px; bottom:5%; }
+    #bouquet .bloom{ font-size:60px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001s !important; animation-iteration-count:1 !important; transition-duration:0.3s !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+<div id="stars"></div>
+<div id="parallax-layer"></div>
+
+<div id="scene">
+  <div class="hint" id="hintText">اسحبي باقة الورد وضعيها فوق القفل الذهبي لتُفتح المفاجأة 🌹</div>
+
+  <div id="envelope-wrap">
+    <div class="envelope-glow"></div>
+    <div class="envelope-body">
+      <div class="flap-left"></div>
+      <div class="flap-right"></div>
+      <div class="flap-bottom"></div>
+      <div class="card">
+        <div class="card-text">
+          <span class="ct-emoji">🎉</span>
+          <span class="ct-line1">Happy birthday,</span>
+          <span class="ct-line2">beautiful Ruba</span>
+          <span class="ct-emoji">🎉</span>
+        </div>
+      </div>
+    </div>
+    <div class="flap-top"></div>
+  </div>
+
+  <div id="lock-wrap">
+    <div class="lock-glow"></div>
+    <div class="lock-shackle"></div>
+    <div class="lock-body"></div>
+  </div>
+  <div class="bouquet-hint-ring" id="ring"></div>
+</div>
+
+<div id="bouquet" title="اسحبيني إلى القفل">
+  <div class="bloom">💐</div>
+</div>
+
+<div id="fx-layer"></div>
+
+<button id="replay">إعادة المعايدة 🔁</button>
+
+<audio-context></audio-context>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- Stars ---------------- */
+  const starsContainer = document.getElementById('stars');
+  const STAR_COUNT = 90;
+  for(let i=0;i<STAR_COUNT;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = Math.random()*2 + 1;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    s.style.animationDuration = (2 + Math.random()*4)+'s';
+    s.style.animationDelay = (Math.random()*4)+'s';
+    starsContainer.appendChild(s);
+  }
+
+  /* ---------------- Parallax ---------------- */
+  const parallaxLayer = document.getElementById('parallax-layer');
+  let px=0, py=0, tx=0, ty=0;
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function parallaxLoop(){
+    px = lerp(px, tx, 0.06);
+    py = lerp(py, ty, 0.06);
+    parallaxLayer.style.transform = `translate(${px}px, ${py}px)`;
+    requestAnimationFrame(parallaxLoop);
+  }
+  parallaxLoop();
+  window.addEventListener('mousemove', (e)=>{
+    const cx = window.innerWidth/2, cy = window.innerHeight/2;
+    tx = (e.clientX-cx)/cx * -14;
+    ty = (e.clientY-cy)/cy * -14;
+  });
+  window.addEventListener('deviceorientation', (e)=>{
+    if(e.gamma!=null && e.beta!=null){
+      tx = Math.max(-16, Math.min(16, e.gamma*0.8));
+      ty = Math.max(-16, Math.min(16, (e.beta-40)*0.4));
+    }
+  });
+
+  /* ---------------- Sound (WebAudio synth, no external files) ---------------- */
+  let actx = null;
+  function ensureAudio(){
+    if(!actx){
+      try{ actx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch(e){ actx = null; }
+    }
+    if(actx && actx.state === 'suspended'){ actx.resume(); }
+  }
+  function tone(freq, start, dur, type, gainPeak){
+    if(!actx) return;
+    const osc = actx.createOscillator();
+    const gain = actx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, actx.currentTime+start);
+    gain.gain.setValueAtTime(0, actx.currentTime+start);
+    gain.gain.linearRampToValueAtTime(gainPeak||0.2, actx.currentTime+start+0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+start+dur);
+    osc.connect(gain).connect(actx.destination);
+    osc.start(actx.currentTime+start);
+    osc.stop(actx.currentTime+start+dur+0.05);
+  }
+  function playLockClick(){
+    ensureAudio();
+    tone(1200, 0, 0.06, 'square', 0.12);
+    tone(900, 0.05, 0.08, 'square', 0.10);
+  }
+  function playEnvelopeOpen(){
+    ensureAudio();
+    // soft whoosh via quick frequency sweep using multiple tones
+    for(let i=0;i<6;i++){
+      tone(260+i*40, i*0.03, 0.18, 'sine', 0.05);
+    }
+  }
+  function playChime(){
+    ensureAudio();
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f,i)=> tone(f, i*0.12, 0.7, 'sine', 0.14));
+  }
+
+  /* ---------------- Drag & drop bouquet onto lock ---------------- */
+  const bouquet = document.getElementById('bouquet');
+  const lockWrap = document.getElementById('lock-wrap');
+  const envelopeWrap = document.getElementById('envelope-wrap');
+  const ring = document.getElementById('ring');
+  const hintText = document.getElementById('hintText');
+  const replayBtn = document.getElementById('replay');
+
+  let dragging = false;
+  let startX=0, startY=0, origLeft=0, origTop=0;
+  let unlocked = false;
+
+  function getBouquetRect(){ return bouquet.getBoundingClientRect(); }
+  function getLockRect(){ return lockWrap.getBoundingClientRect(); }
+
+  function isOverlapping(){
+    const b = getBouquetRect();
+    const l = getLockRect();
+    const bCenterX = b.left + b.width/2;
+    const bCenterY = b.top + b.height/2;
+    const lCenterX = l.left + l.width/2;
+    const lCenterY = l.top + l.height/2;
+    const dist = Math.hypot(bCenterX-lCenterX, bCenterY-lCenterY);
+    return dist < 70;
+  }
+
+  function pointerPos(e){
+    if(e.touches && e.touches.length){
+      return {x:e.touches[0].clientX, y:e.touches[0].clientY};
+    }
+    return {x:e.clientX, y:e.clientY};
+  }
+
+  function onDragStart(e){
+    if(unlocked) return;
+    ensureAudio();
+    dragging = true;
+    bouquet.classList.add('dragging');
+    const p = pointerPos(e);
+    const rect = bouquet.getBoundingClientRect();
+    startX = p.x; startY = p.y;
+    origLeft = rect.left; origTop = rect.top;
+    bouquet.style.left = origLeft+'px';
+    bouquet.style.top = origTop+'px';
+    bouquet.style.bottom = 'auto';
+    bouquet.style.transform = 'translate(0,0)';
+    e.preventDefault();
+  }
+
+  function onDragMove(e){
+    if(!dragging) return;
+    const p = pointerPos(e);
+    const dx = p.x - startX;
+    const dy = p.y - startY;
+    bouquet.style.left = (origLeft+dx)+'px';
+    bouquet.style.top = (origTop+dy)+'px';
+    if(isOverlapping()){
+      ring.style.borderColor = 'rgba(255,143,179,0.95)';
+      lockWrap.classList.add('near');
+    } else {
+      ring.style.borderColor = 'rgba(255,233,168,0.55)';
+      lockWrap.classList.remove('near');
+    }
+    e.preventDefault();
+  }
+
+  function onDragEnd(e){
+    if(!dragging) return;
+    dragging = false;
+    bouquet.classList.remove('dragging');
+    if(isOverlapping() && !unlocked){
+      unlockSequence();
+    } else {
+      // snap back
+      bouquet.style.transition = 'left .4s cubic-bezier(.3,-0.3,.3,1.3), top .4s cubic-bezier(.3,-0.3,.3,1.3)';
+      bouquet.style.left = '50%';
+      bouquet.style.top = '';
+      bouquet.style.bottom = '6%';
+      bouquet.style.transform = 'translate(-50%,0)';
+      setTimeout(()=>{ bouquet.style.transition=''; }, 420);
+    }
+  }
+
+  bouquet.addEventListener('mousedown', onDragStart);
+  window.addEventListener('mousemove', onDragMove);
+  window.addEventListener('mouseup', onDragEnd);
+
+  bouquet.addEventListener('touchstart', onDragStart, {passive:false});
+  window.addEventListener('touchmove', onDragMove, {passive:false});
+  window.addEventListener('touchend', onDragEnd);
+
+  function unlockSequence(){
+    unlocked = true;
+    ring.style.display='none';
+    hintText.style.opacity = '0';
+    lockWrap.classList.add('unlocking');
+    playLockClick();
+
+    // bouquet fades where it snapped
+    bouquet.classList.add('snapped');
+
+    setTimeout(()=>{
+      lockWrap.classList.add('unlocked');
+    }, 350);
+
+    setTimeout(()=>{
+      envelopeWrap.classList.add('opened');
+      playEnvelopeOpen();
+    }, 650);
+
+    setTimeout(()=>{
+      envelopeWrap.classList.add('card-out');
+      playChime();
+      startFalling();
+      launchConfettiBurst();
+      replayBtn.classList.add('show');
+    }, 1550);
+  }
+
+  /* ---------------- Falling roses (continuous) ---------------- */
+  const fxLayer = document.getElementById('fx-layer');
+  let fallingActive = false;
+  let fallInterval = null;
+
+  const flowerEmojis = ['🌷','🌹','🌺','🌸'];
+  function spawnRose(){
+    const rose = document.createElement('div');
+    rose.className = 'fall-rose';
+    rose.textContent = flowerEmojis[Math.floor(Math.random()*flowerEmojis.length)];
+    const left = Math.random()*100;
+    const duration = 6 + Math.random()*6;
+    const drift = (Math.random()*160-80)+'px';
+    const spin = (Math.random()*360-180)+'deg';
+    const size = 16 + Math.random()*18;
+    rose.style.left = left+'vw';
+    rose.style.fontSize = size+'px';
+    rose.style.setProperty('--drift', drift);
+    rose.style.setProperty('--spin', spin);
+    rose.style.animationDuration = duration+'s';
+    rose.style.opacity = (0.7 + Math.random()*0.3).toString();
+    fxLayer.appendChild(rose);
+    setTimeout(()=> rose.remove(), duration*1000 + 200);
+  }
+
+  function startFalling(){
+    if(fallingActive) return;
+    fallingActive = true;
+    // initial dense burst
+    for(let i=0;i<40;i++){
+      setTimeout(spawnRose, i*40);
+    }
+    fallInterval = setInterval(()=>{
+      for(let i=0;i<3;i++) spawnRose();
+    }, 260);
+  }
+
+  function stopFalling(){
+    fallingActive = false;
+    if(fallInterval){ clearInterval(fallInterval); fallInterval=null; }
+  }
+
+  /* ---------------- Confetti burst ---------------- */
+  const confettiColors = ['#e8c874','#ff9dc0','#e0578f','#ffe9a8','#d9b8e8','#ffd9e6'];
+  function spawnConfetti(){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    const left = Math.random()*100;
+    const duration = 3.5 + Math.random()*3;
+    const drift = (Math.random()*220-110)+'px';
+    const spin = (Math.random()*720-360)+'deg';
+    piece.style.left = left+'vw';
+    piece.style.background = confettiColors[Math.floor(Math.random()*confettiColors.length)];
+    piece.style.setProperty('--drift', drift);
+    piece.style.setProperty('--spin', spin);
+    piece.style.animationDuration = duration+'s';
+    piece.style.width = (6+Math.random()*6)+'px';
+    piece.style.height = (10+Math.random()*8)+'px';
+    fxLayer.appendChild(piece);
+    setTimeout(()=> piece.remove(), duration*1000+200);
+  }
+  function launchConfettiBurst(){
+    for(let i=0;i<120;i++){
+      setTimeout(spawnConfetti, i*15);
+    }
+    // gentle continuous trickle afterward
+    const trickle = setInterval(()=>{
+      for(let i=0;i<2;i++) spawnConfetti();
+    }, 400);
+    setTimeout(()=> clearInterval(trickle), 14000);
+  }
+
+  /* ---------------- Replay ---------------- */
+  replayBtn.addEventListener('click', ()=>{
+    unlocked = false;
+    envelopeWrap.classList.remove('opened','card-out');
+    lockWrap.classList.remove('unlocking','unlocked','near');
+    bouquet.classList.remove('snapped','dragging');
+    bouquet.style.left=''; bouquet.style.top=''; bouquet.style.bottom='6%';
+    bouquet.style.transform='translate(-50%,0)';
+    ring.style.display='block';
+    hintText.style.opacity='0.75';
+    replayBtn.classList.remove('show');
+    stopFalling();
+    // clear existing fx
+    fxLayer.innerHTML = '';
+  });
+
+})();
+</script>
+
+</body>
+</html>
